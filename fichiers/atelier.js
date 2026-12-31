@@ -1,4 +1,4 @@
-window.__donnees={"valeurs": {"resto": [2, 90, 30], "commerce": [2, 240, 30], "logistique": [2, 180, 35], "cabinet": [4, 240, 45], "assurance": [3, 240, 40], "autre": [1, 120, 50]}, "rdv": "https://calendly.com/b-wilfred/30-min-pour-trouver-votre-premier-gain-avec-l-ia", "phrases": ["Les devis, je les fais le soir.", "On rate des appels toute la journée.", "Tout passe par moi, même en vacances.", "Je relance les mêmes clients tous les mois.", "Je passe mes dimanches sur les plannings.", "On recopie les commandes d’un logiciel à l’autre."]};
+window.__donnees={"rdv": "https://calendly.com/b-wilfred/30-min-pour-trouver-votre-premier-gain-avec-l-ia", "phrases": ["Les devis, je les fais le soir.", "On rate des appels toute la journée.", "Tout passe par moi, même en vacances.", "Je relance les mêmes clients tous les mois.", "Je passe mes dimanches sur les plannings.", "On recopie les commandes d’un logiciel à l’autre."]};
 /* ---------- L'IA du site : elle écoute, questionne, puis redit le problème. Le visiteur confirme ou corrige. ---------- */
 (function(){
 'use strict';
@@ -11,7 +11,7 @@ function attends(ms){return new Promise(function(r){setTimeout(r,calme?0:ms)})}
 function entre(e,d){if(!calme)gsap.from(e,{opacity:0,y:12,duration:.5,delay:d||0,ease:'power3.out',clearProps:'transform,opacity'})}
 
 /* ---------- 1. Lecture des réponses : une information par ligne ---------- */
-var CLE=/^\s*(NOTE|SOULIGNE|R[EÉ]PONSE|QUESTION|CHOIX|PROBL[EÈ]ME|M[EÉ]TIER|TITRE|[EÉ]TAPE|TEMPS|ATTENTION|AIDE)\s*:\s?(.*)$/,PRIX=/\d[\d\s.,\u00a0\u202f]*(€|euros?\b|k€)/i,ecrits='';
+var CLE=/^\s*(NOTE|SOULIGNE|R[EÉ]PONSE|QUESTION|CHOIX|PROBL[EÈ]ME|M[EÉ]TIER|TITRE|[EÉ]TAPE|ATTENTION|AIDE)\s*:\s?(.*)$/,PRIX=/\d[\d\s.,\u00a0\u202f]*(€|euros?\b|k€)/i,ecrits='';
 function propre(v){return v.replace(/\*\*|`/g,'').replace(/'/g,'’').replace(/ ([?!;»])/g,'\u202f$1').replace(/« /g,'«\u202f').replace(/ :/g,'\u00a0:').trim()}
 function point(v){return v.replace(/([^.?!…])$/,'$1.')}
 /* aucun montant ne s'affiche s'il ne vient pas du visiteur */
@@ -24,7 +24,6 @@ function lis(t){
     var v=sansPrix(propre(m[2]));if(!v)return;var b=v.split('|').map(propre);
     if(k==='ETAPE'){if(b.length>1&&b[1])p.etapes.push({ia:/^ia/i.test(b[0]),t:point(b.slice(1).join(' '))})}
     else if(k==='CHOIX')p.choix=b.filter(Boolean).slice(0,3);
-    else if(k==='TEMPS'){var a=parseFloat(b[0].replace(',','.')),c=parseFloat((b[1]||'').replace(',','.'));if(a>0&&a<=500&&c>0&&c<=600&&b[2])p.temps={pers:a,min:c}}
     else p[k.toLowerCase()]=v;
   });
   return p;
@@ -117,20 +116,27 @@ function corrige(){
   etat='corrige';actes.replaceChildren(el('p','','Qu’est-ce qui n’est pas juste\u202f?'));champ('Avec vos mots');entre(f1);
 }
 /* confirmé : la phrase s'inscrit sur la feuille, et seulement là on parle de ce qui peut être soulagé */
-var RIEN='Benjamin n’a rien reçu\u00a0: copiez votre feuille pour la lui montrer.';
 function confirme(){
   var p=P;etat='fini';vide();scene.classList.add('fini');nat.textContent='Votre problème, confirmé par vous';scelle.textContent=p.probleme;scelle.hidden=false;bwb.onde();
   if(!calme)gsap.from(scelle,{clipPath:'inset(0 0 100% 0)',duration:.9,ease:'power2.inOut',clearProps:'clipPath'});
   if(p.etapes.length){
     dis('Et maintenant','Ce qu’on pourrait soulager');soulage.replaceChildren.apply(soulage,etapes(p));soulage.hidden=false;
     if(p.attention){delicat.textContent='Le point délicat\u00a0: '+p.attention.charAt(0).toLowerCase()+p.attention.slice(1);delicat.hidden=false}
-    actes.append(rdv(),bouton('lien','Garder ma feuille',function(){bwb.va('#feuille')}));metier(p);
+    actes.append(rdv(),copie());
   }else{dis('En toute franchise','L’IA ne réglera pas ça.','',p.attention);actes.append(rdv(),copie())}
-  signale(mots());mention.textContent='L’IA peut se tromper. '+RIEN;entre([soulage,delicat,actes]);if(scrollY>8&&innerWidth<=900)bwb.va('#haut');
+  mention.textContent='L’IA peut se tromper. Benjamin n’a rien reçu\u00a0: copiez ce résumé pour le lui montrer.';entre([soulage,delicat,actes]);if(scrollY>8&&innerWidth<=900)bwb.va('#haut');
 }
 function etapes(p){return p.etapes.map(function(e){var li=el('li',e.ia?'':'eq');li.append(el('b','',e.ia?'L’IA':'Votre équipe'),el('span','',e.t));return li})}
 function rdv(){var a=el('a','btn','Prendre 30 min avec Benjamin');a.href=D.rdv;a.target='_blank';a.rel='noopener';return a}
-function copie(){return bouton('lien','Copier ma feuille',function(){window.__copie(this,'Votre feuille\n\n'+(P?P.probleme+'\n\n':'')+mots(),'Feuille copiée')})}
+function copie(){return bouton('lien','Copier ce résumé',function(){window.__copie(this,resume(),'Résumé copié')})}
+function resume(){
+  var t='Résumé de votre échange avec l’IA de BWB Consulting\n\n';
+  if(P)t+=(P.titre?P.titre+'\n':'')+P.probleme+'\n\n';
+  t+='Vos mots\n'+mots();
+  if(P&&P.etapes.length)t+='\n\nCe qu’on pourrait soulager\n'+P.etapes.map(function(e){return(e.ia?'L’IA':'Votre équipe')+'\u00a0: '+e.t}).join('\n');
+  if(P&&P.attention)t+='\n\nLe point délicat\n'+P.attention;
+  return t;
+}
 function mots(){return notes.map(function(n){var r=n.r.textContent.trim();return(r?r+'\u00a0: ':'')+n.t}).join('\n')}
 
 /* sans IA : des questions préparées, présentées comme telles, et aucune reformulation inventée */
@@ -149,8 +155,8 @@ function prepare(a){
   x.c.forEach(function(c){actes.append(bouton('puce',c,function(){repond(c)}))});champ('Ou avec vos mots');entre([voix,actes,f1]);
 }
 function cloture(a){
-  vide();etat='fini';dis('Votre feuille est prête','La suite se comprend mieux à deux.','',(a?a+' ':'')+'Vos mots sont sur la feuille. Montrez-la à Benjamin.');
-  actes.append(rdv(),copie());mention.textContent=RIEN;entre([voix,avis,actes]);signale(mots());
+  vide();etat='fini';dis('Votre résumé est prêt','La suite se comprend mieux à deux.','',(a?a+' ':'')+'Copiez le résumé pour le montrer à Benjamin.');
+  actes.append(rdv(),copie());mention.textContent='Benjamin n’a rien reçu pour l’instant.';entre([voix,avis,actes]);
 }
 /* une vraie détresse : plus de questions, plus rien à vendre. Numéro vérifié sur sante.gouv.fr le 29/12/2026. */
 function aide(){
@@ -187,42 +193,7 @@ $$('[data-ia]').forEach(function(b){b.onclick=function(){
   }
 })();
 
-/* ---------- 5. La feuille du bas de page : le problème confirmé, ce qu'on pourrait soulager, le temps que ça prend ---------- */
-var feuilleP=$('.plan-feuille'),exemplePlan=$('.exemple-plan'),titreFeuille=$('.feuille-p h3'),phraseP=$('.phrase-p'),sem=$('.cout-feuille .sem'),an=$('.cout-feuille .an'),pileL=$('.pile-l'),exempleCout=$('.exemple-cout'),
-    copieFeuille=$('.copie-feuille'),regles=$$('.calc input'),R=null,sien=null;
-var SUJETS={appels:/\bappels?\b|t[eé]l[eé]phon|d[eé]croch|standard/gi,mails:/\be?-?mails?\b|bo[iî]te|courriel/gi,echeances:/[eé]ch[eé]ance|d[eé]lai|relanc|retard|impay/gi,fiches:/fiche|produit|catalogue|tradui|traduct/gi,dossiers:/dossier|pi[eè]ces?\b|recopi|ressais|sinistre|contrat|\bbons?\b/gi};
-function signale(t){var n=0,k='';for(var s in SUJETS){var m=(t.match(SUJETS[s])||[]).length;if(m>n){n=m;k=s}}$$('.proche').forEach(function(e){e.hidden=e.dataset.art!==k})}
-var entier=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0});
-function enHeures(minutes){var h=Math.floor(minutes/60),m=minutes%60;return entier.format(h)+' h'+(m?' '+String(m).padStart(2,'0'):'')}
-function calcule(){
-  var v=R.v,minutes=v[0]*v[1],annuel=minutes*44,euros=minutes*v[2]/60;
-  regles.forEach(function(c,i){var x=entier.format(v[i])+(i===2?' €':'');$('output',c.parentNode).textContent=x;c.setAttribute('aria-valuetext',x)});
-  exempleCout.textContent=R.tps?'Coût horaire d’exemple, à régler sur votre cas.':R.prix?'Personnes et minutes d’exemple, à régler sur votre cas.':'Valeurs d’exemple, à régler sur votre cas.';exempleCout.hidden=!!(R.tps&&R.prix);
-  sem.textContent=enHeures(minutes)+' et '+entier.format(Math.round(euros))+' € par semaine';
-  an.textContent='Sur une année de 44 semaines travaillées\u00a0: '+enHeures(annuel)+', soit '+entier.format(Math.round(euros*44/10)*10)+' €.';
-  var u=[1,2,5,10,20,50].find(function(u){return annuel/60/u<=700})||50,n=Math.round(annuel/60/u);
-  pileL.textContent='1 feuille = '+u+(u===1?' heure':' heures')+' de votre année.'+(n>700?' Pile limitée à 700 feuilles.':'');bwb.pile(Math.min(700,n));
-}
-regles.forEach(function(c,i){c.disabled=false;c.addEventListener('input',function(){R.v[i]=Number(c.value);R[i===2?'prix':'tps']=true;calcule()})});
-copieFeuille.onclick=function(){
-  var r=R.v,t='Votre feuille\n'+titreFeuille.textContent;if(!sien)t+='\n'+$('p',exemplePlan).textContent;
-  t+='\n\n'+phraseP.textContent;if(sien)t+='\n\nVos mots\n'+mots();
-  t+='\n\nCe qu’on pourrait soulager\n'+$$('.suite li',feuilleP).map(function(l){return l.children[0].textContent+'\u00a0: '+l.children[1].textContent}).join('\n');
-  var z=$('.verif-feuille',feuilleP);if(z)t+='\n\n'+$$('*',z).map(function(e){return e.textContent}).join('\n');
-  t+='\n\nCoût actuel du temps passé\n'+sem.textContent+'\n'+an.textContent+'\n'+entier.format(r[0])+(r[0]>1?' personnes, ':' personne, ')+entier.format(r[1])+' min par personne et par semaine, '+entier.format(r[2])+' € par heure.';
-  if(!exempleCout.hidden)t+='\n'+exempleCout.textContent;window.__copie(copieFeuille,t,'Feuille copiée');
-};
-/* sans p : la feuille d'exemple écrite dans la page reste en place, seul le calcul se règle */
-function metier(p){
-  var k=((p&&p.metier)||'').toLowerCase(),t=p&&p.temps;if(!D.valeurs[k])k=p?'autre':'resto';
-  R={v:D.valeurs[k].slice()};if(t&&t.pers>=1&&t.pers<=50&&t.min>=1&&t.min<=240){R.v[0]=Math.round(t.pers);R.v[1]=Math.round(t.min)*5;R.tps=true}
-  if(p){
-    sien=p;exemplePlan.hidden=true;titreFeuille.textContent=p.titre||'Votre problème';phraseP.textContent=p.probleme;var s=el('ol','suite'),z=el('div','verif-feuille');s.append.apply(s,etapes(p));feuilleP.replaceChildren(el('h4','','Ce qu’on pourrait soulager'),s);
-    if(p.attention){z.append(el('h4','','Le point délicat'),el('p','',p.attention));feuilleP.append(z)}
-  }
-  regles.forEach(function(c,i){c.value=R.v[i]});copieFeuille.textContent='Copier ma feuille';calcule();
-}
-metier();RACINE.classList.add('interactif');
+RACINE.classList.add('interactif');
 if(q0.value)auto(q0); /* texte tapé avant la fin du chargement, ou retour en arrière */
 
 /* un problème écrit au bas d'un article arrive ici, sans passer par l'adresse de la page */

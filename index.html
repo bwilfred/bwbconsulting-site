@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Consultant IA pour PME à Paris | BWB Consulting</title>
-<meta name="description" content="Dites ce qui vous pèse dans votre entreprise : l’IA vous questionne, puis vous redit le problème. BWB Consulting automatise le travail répétitif des PME, à Paris.">
+<meta name="description" content="BWB Consulting relie l’IA aux logiciels que votre PME utilise déjà, pour trier, saisir et relancer. Décrivez une tâche à notre IA, elle vous répond.">
 <link rel="canonical" href="https://bwbconsulting.fr/">
 <meta property="og:title" content="Consultant IA pour PME à Paris | BWB Consulting">
-<meta property="og:description" content="Dites ce qui vous pèse dans votre entreprise : l’IA vous questionne, puis vous redit le problème. BWB Consulting automatise le travail répétitif des PME, à Paris.">
+<meta property="og:description" content="BWB Consulting relie l’IA aux logiciels que votre PME utilise déjà, pour trier, saisir et relancer. Décrivez une tâche à notre IA, elle vous répond.">
 <meta property="og:image" content="https://bwbconsulting.fr/photos/partage.jpg">
 <meta property="og:url" content="https://bwbconsulting.fr/">
 <meta property="og:type" content="website">
@@ -17,27 +17,27 @@
 <meta name="theme-color" content="#f5f4f0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3bff'/%3E%3Cpath d='M10 7h12v18H10z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="/fichiers/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fichiers/site.css?v=a19c3393">
+<link rel="stylesheet" href="/fichiers/site.css?v=87d04184">
 <script>document.documentElement.classList.add("attend");setTimeout(function(){document.documentElement.classList.remove("attend")},3500)</script>
 <script src="/fichiers/outils.js?v=aec904fa" defer></script>
 <script src="/fichiers/papier.js?v=6fb64109" defer></script>
-<script src="/fichiers/moteur.js?v=f2c4d29c" defer></script>
+<script src="/fichiers/moteur.js?v=814869b6" defer></script>
 <script src="/fichiers/ia.js?v=6266cd06" defer></script>
 <script src="/fichiers/commun.js?v=4e531609" defer></script>
-<script src="/fichiers/atelier.js?v=aa7663a1" defer></script>
+<script src="/fichiers/atelier.js?v=2a94bb9f" defer></script>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="#haut" aria-label="BWB Consulting, accueil">BWB</a><nav aria-label="Navigation principale"><a href="/blog/">Blog</a><a href="#accords">Prix</a><a href="#feuille">Votre feuille</a><button class="btn" type="button" data-ia="tete">Parler à l’IA</button></nav></div></header>
+<header><div class="wrap"><a class="logo" href="#haut" aria-label="BWB Consulting, accueil">BWB</a><nav aria-label="Navigation principale"><a href="#accords">Méthode</a><a href="/blog/">Blog</a><button class="btn" type="button" data-ia="tete">Parler à l’IA</button></nav></div></header>
 <div id="bord" aria-hidden="true"></div><canvas id="papier" aria-hidden="true"></canvas><canvas id="fil" aria-hidden="true"></canvas><canvas id="devant" aria-hidden="true"></canvas>
 <main>
 <section class="hero" id="haut">
  <div class="repos">
   <div data-v=".62"><p class="repere">Consultant IA pour PME, à Paris</p></div>
-  <div data-v=".46"><h1>Qu’est-ce qui vous pèse le plus dans votre entreprise ?</h1></div>
-  <div data-v=".3"><p class="sous">Dites-le comme ça vient. L’IA vous pose quelques questions, puis vous redit le problème. Vous dites si c’est juste.</p></div>
+  <div data-v=".46"><h1>L’IA qui trie, saisit et relance pour vous.</h1></div>
+  <div data-v=".3"><p class="sous">Décrivez une tâche qui vous prend du temps. Notre IA vous dit ce qu’elle pourrait en faire.</p></div>
   <div data-v=".18"><div class="entree">
-   <form class="champ" id="f0"><label class="vocal" for="q0">Dites ce qui vous pèse dans votre entreprise</label><textarea id="q0" rows="2" maxlength="600" placeholder="Les devis, je les fais le soir."></textarea><p class="note">Vous parlez à une IA. N’écrivez ni nom de client ni donnée confidentielle.</p><button class="env" type="submit"><span>En parler</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg></button></form>
-   <p class="adapte" hidden>Votre dernière feuille est gardée. <button class="lien" type="button" data-ia="revoir">La revoir</button></p>
+   <form class="champ" id="f0"><label class="vocal" for="q0">Décrivez une tâche qui vous prend du temps</label><textarea id="q0" rows="2" maxlength="600" placeholder="Les devis, je les fais le soir."></textarea><p class="note">Vous parlez à une IA. N’écrivez ni nom de client ni donnée confidentielle.</p><button class="env" type="submit"><span>Parler à l’IA</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg></button></form>
+   <p class="adapte" hidden>Votre dernière conversation est gardée. <button class="lien" type="button" data-ia="revoir">La revoir</button></p>
   </div></div>
  </div>
  <div class="atelier" hidden tabindex="-1" aria-label="Votre conversation avec l’IA">
@@ -60,63 +60,54 @@
   <p class="vocal" role="status"></p>
  </div>
 </section>
-<section class="passage" id="passage"><div class="scene"><div class="mot"><h2 class="grand">Un problème à la fois</h2><p class="petit" id="pt">Dans chaque article : le problème, la méthode, ce qui reste à votre équipe.</p></div></div></section>
+<section class="passage" id="passage"><div class="scene"><div class="mot"><h2 class="grand">Nous observons le travail.<br>Nous construisons l’outil.<br>Votre équipe s’en sert.</h2><p class="petit" id="pt"><button class="btn" type="button" data-ia="tete">Parler à l’IA</button></p></div></div></section>
 <div class="plein">
-<span id="cas"></span><span id="realisation"></span><section class="bloc" id="blog"><div class="wrap">
+<section class="bloc" id="probleme"><div class="wrap">
  <div class="demo">
   <div class="col-doc"><div class="colle">
    <article class="doc">
-    <div class="nature"><small>À lire sur le blog</small><b><a href="/blog/premier-agent-ia/">Créer son premier agent IA : chaque matin, il vous dit à qui répondre</a></b></div>
-    <div class="texte"><div class="calque"><span class="qui">Le problème</span>
-Une cliente attend sa réponse. Son mail est perdu entre deux publicités.
+    <div class="nature"><small>Exemple</small><b>Une semaine ordinaire dans une PME</b></div>
+    <div class="texte"><div class="calque"><span class="qui">Lundi</span>
+Le tableau des ventes est refait à la main.
 
-<span class="qui">La méthode</span>
-Vous reliez votre boîte mail à l’IA.
-Vous collez la consigne.
-Chaque matin, l’agent vous dit à qui répondre.
+<span class="qui">Mardi</span>
+Une commande reçue par mail est saisie dans deux logiciels.
 
-<span class="qui">Ce qui vous reste</span>
-Lire, compléter, envoyer.</div></div>
+<span class="qui">Mercredi</span>
+Les clients en retard sont relancés un par un.
+
+<span class="qui">Jeudi</span>
+On cherche la dernière version d’un devis.
+
+<span class="qui">Vendredi</span>
+Le planning change. On prévient tout le monde par téléphone.</div></div>
    </article>
-   <div class="doc-act"><a class="btn" href="/blog/premier-agent-ia/">Lire l’article</a><span class="proche" data-art="mails" hidden>Proche de votre problème</span></div>
   </div></div>
-  <div class="tete"><h2>Un agent à créer vous-même</h2><p>Il lit vos mails, repère qui attend une réponse et la prépare. Vous gardez l’envoi.</p></div>
-  <div class="recents"><a class="ligne-a" href="/blog/premier-agent-ia/#a-methode"><small><span>À faire</span></small><span><b>Les étapes, sans coder</b></span></a><a class="ligne-a" href="/blog/premier-agent-ia/#a-consigne"><small><span>À copier</span></small><span><b>La consigne complète</b></span></a><a class="ligne-a" href="/blog/premier-agent-ia/#a-essai"><small><span>À voir</span></small><span><b>Le résultat sur dix mails inventés</b></span></a><a class="ligne-a" href="/blog/premier-agent-ia/#a-avant"><small><span>À savoir</span></small><span><b>Le forfait à choisir et les données à protéger</b></span></a></div>
+  <div class="tete"><h2>Vous avez déjà les logiciels. Votre équipe recopie encore à la main.</h2><p>Un logiciel de plus n’y change rien. Il faut relier ce que vous avez et l’adapter à votre façon de travailler. C’est notre métier.</p></div>
  </div>
 </div></section>
-<span id="offres"></span><span id="methode"></span><span id="budget"></span><span id="faq"></span><section class="bloc" id="accords"><div class="wrap">
- <div class="tete"><h2>Vous connaissez chaque prix avant de dire oui</h2><p>Le prix dépend des logiciels à relier, du volume à traiter et des cas particuliers. C’est l’audit qui permet de le fixer.</p></div>
- <ol class="etapes"><li><i class="pt"></i><h3>Audit</h3><p>Nous observons les tâches avec ceux qui les font. Vous recevez la liste, classée par temps gagné.</p><dl><dt>Vous validez</dt><dd>La tâche à traiter en premier.</dd><dt>Le prix</dt><dd>Donné avant de commencer.</dd></dl></li><li><i class="pt"></i><h3>Devis et maquette</h3><p>Vous voyez l’outil avant qu’il existe.</p><dl><dt>Vous validez</dt><dd>La maquette. Rien ne se construit avant.</dd><dt>Le prix</dt><dd>Un devis fixe, remis après l’audit.</dd></dl></li><li><i class="pt"></i><h3>Mise en service</h3><p>Nous testons sur vos vraies données, avec votre équipe.</p><dl><dt>Vous validez</dt><dd>Ce qui part seul et ce que votre équipe relit.</dd><dt>Le prix</dt><dd>Celui du devis. Les abonnements des outils sont à part, à votre nom, estimés avant de commencer.</dd></dl></li><li><i class="pt"></i><h3>Suivi</h3><p>L’outil prévient en cas d’erreur. Nous corrigeons et mesurons le temps réellement gagné.</p><dl><dt>Vous validez</dt><dd>Ce que vous voulez nous confier.</dd><dt>Le prix</dt><dd>Proposé à part, une fois l’outil en service.</dd></dl></li></ol><div class="reponses"><article><h3>Qui a accès aux données de l’entreprise ?</h3><p>Les comptes et les automatisations sont créés à votre nom. Chaque accès est limité à ce dont l’automatisation a besoin.</p></article><article><h3>Et si l’IA se trompe ?</h3><p>Votre équipe valide avant tout envoi, paiement ou suppression. Si une automatisation échoue, elle s’arrête et prévient la personne responsable. Nous corrigeons la cause, puis nous relançons ce qui attendait.</p></article><article><h3>Mon équipe va-t-elle suivre ?</h3><p>L’audit se fait avec les personnes qui font le travail, et l’outil se teste avec elles, sur vos vraies données. Vous choisissez ce qui part seul et ce qu’elles valident. L’IA leur rend les heures passées à recopier.</p></article></div>
+<span id="cas"></span><span id="realisation"></span><span id="offres"></span><span id="methode"></span><section class="bloc" id="accords"><div class="wrap">
+ <h2 class="vocal">Trois étapes</h2>
+ <ol class="etapes"><li><i class="pt"></i><h3>Repérer</h3><p>Nous cherchons où part le temps de votre équipe : saisies en double, relances, papiers à classer. Vous recevez la liste, avec la tâche à traiter en premier.</p></li><li><i class="pt"></i><h3>Construire</h3><p>Vous voyez une maquette et un devis fixe avant de dire oui. Ensuite, nous relions l’outil à vos logiciels et nous le testons sur vos vrais dossiers.</p></li><li><i class="pt"></i><h3>Adopter</h3><p>Votre équipe l’essaie avec nous, sur son travail de tous les jours. Elle relit et valide avant tout envoi. En cas de panne, l’outil s’arrête et prévient. Nous corrigeons.</p></li><li class="fin"><i class="pt"></i><a class="lien" href="https://calendly.com/b-wilfred/30-min-pour-trouver-votre-premier-gain-avec-l-ia" target="_blank" rel="noopener">Réserver 30 min</a></li></ol>
 </div></section>
-<section class="bloc" id="feuille"><div class="wrap">
- <div class="tete"><h2>Votre feuille à emporter</h2><p>Indiquez le temps que ce problème vous prend et son coût horaire. Copiez votre feuille, ou prenez 30 min pour la relire ensemble.</p></div>
- <div class="grille-feuille">
-  <div class="calc">
-   <label>Personnes concernées<output for="cp">6</output><input id="cp" type="range" disabled min="1" max="50" value="6"></label>
-   <label>Minutes par personne et par semaine<output for="cmn">225</output><input id="cmn" type="range" disabled min="5" max="1200" step="5" value="225"></label>
-   <label>Coût horaire, charges comprises<output for="cc">25 €</output><input id="cc" type="range" disabled min="15" max="120" value="25"></label>
-   <p class="mention exemple-cout">Valeurs d’exemple, à régler sur votre cas.</p>
-   <div class="pile" aria-hidden="true"></div><p class="pile-l">1 feuille = 2 heures de votre année.</p>
-  </div>
-  <div>
-   <div class="feuille-p">
-    <small>Votre feuille</small><h3>Le service sauvé au téléphone</h3>
-    <div class="exemple-plan"><p>Exemple préparé à l’avance. Parlez à l’IA pour obtenir la vôtre.</p><button class="lien avec-js" type="button" data-ia="tete">Parler à l’IA</button></div>
-    <p class="phrase-p">Un serveur prévient qu’il ne viendra pas. Vous refaites le planning et vous appelez toute l’équipe, alors que le service commence.</p>
-    <div class="plan-feuille"><h4>Ce qu’on pourrait soulager</h4><ol class="suite"><li class=""><b>L’IA</b><span>Repère le service à couvrir dans le planning.</span></li><li class=""><b>L’IA</b><span>Liste les personnes qui se sont déclarées disponibles.</span></li><li class=""><b>L’IA</b><span>Prépare le message à leur envoyer.</span></li><li class="eq"><b>Votre équipe</b><span>Choisit à qui l’envoyer et confirme le remplacement.</span></li></ol><div class="verif-feuille"><h4>Le point délicat</h4><p>Les disponibilités doivent être à jour, sinon vous appelez des personnes qui ne peuvent pas venir.</p></div></div>
-    <div class="cout-feuille"><h4>Coût actuel du temps passé</h4><p class="sem" aria-live="polite">22 h 30 et 563 € par semaine</p><p class="an">Sur une année de 44 semaines travaillées : 990 h, soit 24 750 €.</p></div>
-   </div>
-   <div class="gestes"><button class="btn copie-feuille avec-js" type="button">Copier ma feuille</button><a class="lien" href="https://calendly.com/b-wilfred/30-min-pour-trouver-votre-premier-gain-avec-l-ia" target="_blank" rel="noopener">Choisir un créneau de 30 min</a></div>
-  </div>
- </div>
+<section class="bloc" id="outils"><div class="wrap duo">
+ <div class="tete"><h2>La bonne IA, reliée aux logiciels que vous utilisez déjà.</h2></div>
+ <div class="tete"><p>Nous choisissons l’IA selon la tâche, puis nous la branchons sur votre boutique, votre comptabilité ou votre messagerie.</p><ul class="noms"><li>Claude</li><li>OpenAI</li><li>n8n</li><li>Make</li><li>Shopify</li><li>Pennylane</li><li>Stripe</li><li>HubSpot</li><li>Airtable</li><li>Google Sheets</li><li>Outlook</li><li>WhatsApp</li></ul></div>
+</div></section>
+<section class="bloc" id="articles"><div class="wrap">
+ <div class="tete large"><small class="sur">Blog</small><h2>Des méthodes à essayer vous-même.</h2><a class="lien" href="/blog/">Voir tous les articles</a></div>
+ <div class="cartes"><article class="carte-b une"><div class="visuel  n3" aria-hidden="true"><span><b>8 h</b>Les mails sont lus</span><span><b>À qui répondre</b>Réponses préparées</span><span><b>Rien n’est envoyé</b><i>Vous décidez</i></span></div><div class="txt"><small>Les agents IA</small><h3><a href="/blog/premier-agent-ia/">Créer son premier agent IA : chaque matin, il vous dit à qui répondre</a></h3><p>69 % des dirigeants de petites entreprises aimeraient l’aide d’agents IA. 8 % en ont déjà essayé ou adopté un. Voici un premier agent simple, à créer sans coder, avec sa consigne à copier.</p></div></article></div>
+</div></section>
+<section class="bloc" id="rendez-vous"><div class="wrap">
  <div class="rdv" id="contact">
   <div class="portrait"><img src="/photos/benjamin-wilfred.jpg" alt="Benjamin Wilfred"></div>
-  <div><h3>Relisez-la avec Benjamin</h3><p>30 min, gratuit, sans engagement. Vous repartez avec la tâche à traiter en premier, une première estimation de ce qu’elle vous coûte et les prochaines étapes.</p><a class="btn" href="https://calendly.com/b-wilfred/30-min-pour-trouver-votre-premier-gain-avec-l-ia" target="_blank" rel="noopener">Choisir un créneau de 30 min</a><p class="qui">Benjamin Wilfred, fondateur et dirigeant de BWB Consulting</p></div>
+  <div><h2>Parlons de votre entreprise.</h2><p>30 min avec Benjamin, gratuit, sans engagement. Vous repartez avec la tâche à traiter en premier et une estimation de ce qu’elle vous coûte aujourd’hui.</p><a class="btn" href="https://calendly.com/b-wilfred/30-min-pour-trouver-votre-premier-gain-avec-l-ia" target="_blank" rel="noopener">Réserver 30 min</a><p class="qui">Benjamin Wilfred, fondateur et dirigeant de BWB Consulting</p></div>
  </div>
+ <span id="budget"></span><div class="reponses" id="faq"><article><h3>Combien ça coûte ?</h3><p>L’échange de 30 min est gratuit. Ensuite, il y a deux prix : l’étude de vos tâches avec votre équipe, puis la construction de l’outil, au devis fixe. Vous connaissez chaque prix avant de commencer. Les abonnements aux logiciels sont à part.</p></article><article><h3>Faut-il changer de logiciels ?</h3><p>Non. Nous partons de ceux que vous avez et nous les relions. Nous n’en proposons un nouveau que si les vôtres ne peuvent pas être reliés.</p></article><article><h3>Et si l’IA se trompe ?</h3><p>Votre équipe relit et valide avant tout envoi, paiement ou suppression. C’est elle qui voit l’erreur. Nous corrigeons ensuite l’outil avec elle.</p></article></div>
 </div></section>
 </div>
 </main>
 
-<footer><svg viewBox="0 0 800 800" aria-hidden="true"><g fill="none" stroke="#fff"><circle cx="400" cy="400" r="398" stroke-opacity=".12"/><circle cx="400" cy="400" r="290" stroke-opacity=".3"/><circle cx="400" cy="400" r="180" stroke-opacity=".12"/></g><g><circle cx="400" cy="110" r="13" fill="#5f75ff"/><circle cx="690" cy="400" r="13" fill="#fff"/><circle cx="400" cy="690" r="13" fill="#9dacff"/></g></svg><div class="wrap pied"><div class="haut"><p class="phrase">L’IA prépare.<br>Votre équipe décide.</p><ul><li><a href="/automatisation-n8n-make/">Automatisation n8n et Make</a></li><li><a href="/tableaux-de-bord-ia/">Tableaux de bord IA</a></li><li><a href="/agents-ia-applications-sur-mesure/">Agents IA et applications</a></li></ul><ul><li><a href="/blog/">Blog</a></li><li><a href="#accords">Prix</a></li><li><a href="mailto:b.wilfred@bwbconsulting.fr">b.wilfred@bwbconsulting.fr</a></li></ul></div><p class="bas">BWB Consulting · 72 rue de la Colonie, 75013 Paris · SAS · SIREN 910 964 428 · <a href="/mentions-legales.html">Mentions légales</a> · <a href="/confidentialite.html">Confidentialité</a></p></div></footer>
+<footer><svg viewBox="0 0 800 800" aria-hidden="true"><g fill="none" stroke="#fff"><circle cx="400" cy="400" r="398" stroke-opacity=".12"/><circle cx="400" cy="400" r="290" stroke-opacity=".3"/><circle cx="400" cy="400" r="180" stroke-opacity=".12"/></g><g><circle cx="400" cy="110" r="13" fill="#5f75ff"/><circle cx="690" cy="400" r="13" fill="#fff"/><circle cx="400" cy="690" r="13" fill="#9dacff"/></g></svg><div class="wrap pied"><div class="haut"><p class="phrase">L’IA qui trie, saisit et relance pour vous.</p><div class="deux"><div class="gestes-p"><button class="btn" type="button" data-ia="tete">Parler à l’IA</button><a class="btn vide" href="https://calendly.com/b-wilfred/30-min-pour-trouver-votre-premier-gain-avec-l-ia" target="_blank" rel="noopener">Réserver 30 min</a></div><div class="secu"><b>Sécurité et données</b><p>L’outil vous appartient : les comptes et le code sont à votre nom. Chaque accès est limité à ce dont l’outil a besoin. Rien ne part, ne se paie ni ne s’efface sans la validation de votre équipe.</p></div></div></div><div class="cols"><ul><li><a href="/automatisation-n8n-make/">Automatisation n8n et Make</a></li><li><a href="/tableaux-de-bord-ia/">Tableaux de bord IA</a></li><li><a href="/agents-ia-applications-sur-mesure/">Agents IA et applications</a></li></ul><ul><li><a href="/blog/">Blog</a></li><li><a href="#accords">Méthode</a></li><li><a href="mailto:b.wilfred@bwbconsulting.fr">b.wilfred@bwbconsulting.fr</a></li></ul></div><p class="bas">BWB Consulting · 72 rue de la Colonie, 75013 Paris · SAS · SIREN 910 964 428 · <a href="/mentions-legales.html">Mentions légales</a> · <a href="/confidentialite.html">Confidentialité</a></p></div></footer>
 </body>
 </html>

@@ -34,15 +34,15 @@ function taille(){
 function boite(s){var r=(typeof s==='string'?$(s):s).getBoundingClientRect();return{x:r.left,y:r.top+scrollY,w:r.width,h:r.height}}
 /* position de chaque repère de la page, puis des passages d'une scène à l'autre */
 function mesure(){
-  var P=boite('#passage'),D=boite('.doc'),co=boite('.col-doc'),cl0=boite('.colle'),p=boite('.pile'),q=boite('.portrait'),fe=boite('#feuille').y,
+  var P=boite('#passage'),D=boite('.doc'),co=boite('.col-doc'),cl0=boite('.colle'),q=boite('.portrait'),fe=boite('#rendez-vous').y,
    pas=$$('.etapes .pt').map(function(e){var b=boite(e);return{x:b.x+b.w/2,y:b.y+b.h/2}}),h=H,max=racine.scrollHeight-h-4;
   /* L : défilement pendant lequel le passage reste à l'écran ; D : place exacte de la feuille dans la démonstration */
-  M={P:P.y,L:Math.max(1,P.h-h),pc:P.y+P.h/2,D:{x:D.x,y:co.y+D.y-cl0.y,w:D.w,h:D.h},pi:p,pas:pas,q:{x:q.x+q.w/2,y:q.y+q.h/2,r:q.w/2},mg:boite('#accords h2').x};
+  M={P:P.y,L:Math.max(1,P.h-h),pc:P.y+P.h/2,D:{x:D.x,y:co.y+D.y-cl0.y,w:D.w,h:D.h},pas:pas,q:{x:q.x+q.w/2,y:q.y+q.h/2,r:q.w/2},mg:boite('#accords h2').x};
   M.d0=M.P+.90*M.L;M.d1=Math.max(M.d0+.3*h,M.D.y-(mob?h*.24:Math.max(104,h*.13)));
   var L=[[P.y-.8*h,P.y-.02*h],[P.y+(calme?.5*h:M.L-.1*h),P.y+(calme?.9*h:M.L+.35*h)],[pas[0].y-.95*h,pas[0].y-.5*h],[fe-.5*h,fe-.1*h],[M.q.y-1.2*h,M.q.y-1.05*h],[M.q.y-.98*h,M.q.y-.55*h]];
   TR=suite(L,max);
-  /* le papier en 3D : tempête, anneau, repos, accords, temps passé, rendez-vous */
-  PT=suite([[P.y-.74*h,P.y+.02*h],[P.y+.92*M.L,P.y+M.L+.12*h],[pas[0].y-.98*h,pas[0].y-.62*h],[p.y-1.1*h,p.y-.8*h],[M.q.y-1.05*h,M.q.y-.62*h]],max);
+  /* le papier en 3D : tempête, anneau, repos, étapes, rien, rendez-vous */
+  PT=suite([[P.y-.74*h,P.y+.02*h],[P.y+.92*M.L,P.y+M.L+.12*h],[pas[0].y-.98*h,pas[0].y-.62*h],[M.q.y-1.75*h,M.q.y-1.45*h],[M.q.y-1.05*h,M.q.y-.62*h]],max);
   NU=[P.y-.46*h,P.y-.12*h,P.y+.62*M.L,P.y+.96*M.L];
 }
 function suite(L,max){L.forEach(function(r,i){if(i)r[0]=Math.max(r[0],L[i-1][1]);r[1]=Math.max(r[0]+1,Math.min(r[1],Math.max(max,r[0]+1)))});return L}
@@ -82,7 +82,7 @@ var SC=[
  {n:'anneau',g:function(){return ann({lien:1,la:1,tr:.42,tete:mob?10:14,y:calme?M.pc-yy:H/2+36-Math.max(0,yy-M.P-M.L)})},nd:circuit},
  {n:'repos',g:function(){return ann({ca:0,tete:mob?10:14,y:calme?M.pc-yy:H/2+36-Math.max(0,yy-M.P-M.L)})},nd:rien(circuit)},
  {n:'accords',g:function(){return ann({orb:0,tete:9})},com:function(k){var p=M.pas[k];return[p.x,p.y-yy,1]},nd:file,tr:chemin,nait:rien(file)},
- {n:'feuille',g:function(){return ann({orb:0,ca:0,tete:9})},com:function(k){var p=M.pas[k];return[p.x,p.y-yy,1]},nd:rien(file)},
+ {n:'milieu',g:function(){return ann({orb:0,ca:0,tete:9})},com:function(k){var p=M.pas[k];return[p.x,p.y-yy,1]},nd:rien(file)},
  {n:'avant',g:function(){return port({ca:0,rail:0})},nd:rien(poussiere)},
  {n:'rendez-vous',g:function(){return port({})},nd:function(i,o){poussiere(i,o);o.a*=.8}}];
 
@@ -122,7 +122,7 @@ function inverse(){
 }
 
 /* ---------- la matière en 3D : ce que la page lui demande à chaque image ---------- */
-var PA=null,prise=false,PT=[],NU=[0,1,2,3],cvp=$('#papier'),X3={ne:0,as:0,ma:0,po:0,at:0,sc:0},cible3=null,V={n:0},pos3=null,DT=[],ondes=[-1,-1,-1],io=0,ec=0,ecB=0,avance=0,vent=0,nuit=0;
+var PA=null,prise=false,PT=[],NU=[0,1,2,3],cvp=$('#papier'),X3={ne:0,as:0,ma:0,po:0,at:0,sc:0},cible3=null,pos3=null,DT=[],ondes=[-1,-1,-1],io=0,ec=0,ecB=0,avance=0,vent=0,nuit=0;
 var BR=[[2.9,10],[3.1,9.5],[3.2,6],[3.2,6],[3.2,6],[3.2,6]];
 function qx(a,t){var s=Math.sin(t/2);return[a[0]*s,a[1]*s,a[2]*s,Math.cos(t/2)]}
 function qf(a,b){return[a[3]*b[0]+b[3]*a[0]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]+b[3]*a[1]+a[2]*b[0]-a[0]*b[2],a[3]*b[2]+b[3]*a[2]+a[0]*b[1]-a[1]*b[0],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]]}
@@ -145,9 +145,8 @@ function vedetteNote(a,u,T,d){
   return{note:true,bv:1-doux(e1*1.5),mb:(.13+.05*Math.sin(tps*.8))*v+.12*vol,mp:[x*k,y*k,z,d>=1?0:s*k],
    mq:qf(qf(qx([0,1,0],((1-e1)*3.4-.20+.07*Math.sin(tps*.45)+sx*.12)*v-.16*vol),qx([1,0,0],(.06+.05*Math.sin(tps*.5)+sy*.1)*v+.10*vol)),qx([0,0,1],((1-e1)*.7-.05)*v+.05*vol))};
 }
-var docO=-1,posee=false,posees=[];
+var docO=-1;
 function placeDoc(o){if(o===docO)return;docO=o;var e=$('.doc');e.style.opacity=o>=1?'':o;e.style.pointerEvents=o>.5?'':'none'}
-function pose3(){if(posee)return;posee=true;posees.forEach(function(f){f()})}
 /* la note est imprimée avec les mots de la page, à leur place exacte */
 var aNoter=true;
 function imprimeNote(){
@@ -171,12 +170,12 @@ function matiere(dt){
   nuit=doux((yy-NU[0])/(NU[1]-NU[0]))*(1-doux((yy-NU[2])/(NU[3]-NU[2])));racine.classList.toggle('nuit',nuit>.5);racine.classList.toggle('nu',yy<M.P+M.L+.45*H);
   var T=(yy-M.P)/M.L,d=cl((yy-M.d0)/(M.d1-M.d0)),r=v<.82||X3.ma&&!X3.at?vedetteAccueil(a,u,v):vedetteNote(a,u,T,d),pl=doux((T-.3)/.3)*(1-doux((yy-M.d1)/(.5*H)));
   if(aNoter&&(v>.3||tps>4)&&document.fonts.status==='loaded')imprimeNote();
-  placeDoc(cl((d-.8)/.15));if(d>=.95)pose3();
-  var at=doux(X3.at)*(1-cl(v*1.5));var EX=function(x){return(x-W/2)/u},EY=function(y){return-(y-yy-H/2)/u},p0=M.pas[0],p3=M.pas[3],co=Math.min(M.pi.w/7,mob?52:84);
+  placeDoc(cl((d-.8)/.15));
+  var at=doux(X3.at)*(1-cl(v*1.5));var EX=function(x){return(x-W/2)/u},EY=function(y){return-(y-yy-H/2)/u},p0=M.pas[0],p3=M.pas[3];
   var s={nuit:nuit,t:tps,a:n,b:n+1,p:p,av:avance+Math.max(0,v)*.075,ne:X3.ne,ec:ec*(1-cl(v*2)),as:X3.as,ouv:doux((T-.42)/.5),el:mob?[.62,1.12]:[Math.max(.8,Math.min(1.32,a*.80)),1.02],an:mob?[Math.max(.92,a*1.9),.90]:[Math.min(1.17,a*.72),1.12],
    so:[px>0?(px-W/2)/u:9,px>0?-(py-H/2)/u:9],vent:vent*(n===0?1:.55),mp:r.mp,mq:r.mq,mb:r.mb,bv:r.bv,note:r.note,on:ondes,ry:-sx*.085*(1-pl)*(1-X3.po*(1-X3.at)),rx:-sy*.055*(1-pl)*(1-X3.po*(1-X3.at)),scan:X3.sc,haut:1,dens:(mob?.72:.62)*(1-.35*at),oeil:mob?[a*mix(1.02,1.5,at),mix(.80,1.3,at)]:[mix(Math.min(1.02,a*.66),a*.96,at),mix(.82,1.08,at)],brume:[mix(mix(BR[n][0],BR[n+1][0],p),2.2,at),mix(mix(BR[n][1],BR[n+1][1],p),5.2,at)],
    pa:[EX(p0.x),EY(p0.y),EX(p3.x),EY(p3.y)],pv:avancePas(),po:[EX(M.q.x),EY(M.q.y),M.q.r/u],ma:mob?0:M.mg/u,def:v,
-   pi:[EX(M.pi.x+co*.72),EY(M.pi.y+M.pi.h-(mob?26:46)),co*.8/u,V.n*doux((yy-(M.pi.y-1.02*H))/(.5*H))],pj:[co/u,(M.pi.h-70)/100/u,.42,0]};
+   pi:[0,0,0,0],pj:[0,0,.42,0]};
   if(!PA.dessine(s))return finPapier();
   if(X3.ouvre&&PA.pret()){var ou=X3.ouvre;X3.ouvre=null;requestAnimationFrame(function(){requestAnimationFrame(ou)})}
   if(X3.go&&PA.pret()){X3.go=0;gsap.to(X3,{ne:1,duration:2.6,ease:'power2.out'})}
@@ -199,7 +198,7 @@ function cadence(d){
     /* ralentissement passager : on remonte en finesse, une seule fois par niveau */
     if(tard<.06&&++ryBons>7&&!ryFige){ryBons=0;if(PA.remonte()){ryMontees++;ryPair=1;ryPasse=.35}}}
 }
-function finPapier(){PA=null;racine.classList.remove('papier','nuit','nu');placeDoc(1);pose3();taille();ScrollTrigger.refresh();}
+function finPapier(){PA=null;racine.classList.remove('papier','nuit','nu');placeDoc(1);taille();ScrollTrigger.refresh();}
 
 var POUS=[];for(var ip=0;ip<64;ip++)POUS.push([hasard(ip,21),hasard(ip,22),mix(.12,.9,hasard(ip,23))]);
 var ETAPE=null,oa={},ob={},cout=0,nb=0,pire=0;
@@ -269,7 +268,7 @@ function prend(t,doc,montre){
   });
 }
 function rend(){gsap.killTweensOf(X3);prise=false;X3.ma=X3.po=X3.at=X3.sc=X3.as=0;gsap.set('.repos',{clearProps:'opacity'});if(calme){X3.ne=1;dessineSiCalme();return}X3.ne=0;gsap.to(X3,{ne:1,duration:2,ease:'power2.out'})}
-window.__bwb={prend:prend,rend:rend,phrase:function(t){if(PA&&!prise)PA.ecrit(t)},onde:function(){if(PA){ondes[io]=0;io=(io+1)%3}},ecoute:function(v){ecB=v?1:0},matiere:function(){return PA?Object.assign(PA.etat(),{cadence:CAD}):null},pile:function(n){if(calme)V.n=n;else gsap.to(V,{n:n,duration:.9,ease:'power2.out',overwrite:true})},va:function(s){if(lenis){lenis.animatedScroll=lenis.targetScroll=scrollY;lenis.scrollTo(s==='#haut'?0:$(s),{offset:s==='#haut'?0:-72,duration:1.5,force:true})}else $(s).scrollIntoView()},cout:function(){var r=[cout/Math.max(1,nb),pire,nb];cout=nb=pire=0;return r},scene:function(){return A.n+'>'+B.n+' '+pA.toFixed(2)}};
+window.__bwb={prend:prend,rend:rend,phrase:function(t){if(PA&&!prise)PA.ecrit(t)},onde:function(){if(PA){ondes[io]=0;io=(io+1)%3}},ecoute:function(v){ecB=v?1:0},matiere:function(){return PA?Object.assign(PA.etat(),{cadence:CAD}):null},va:function(s){if(lenis){lenis.animatedScroll=lenis.targetScroll=scrollY;lenis.scrollTo(s==='#haut'?0:$(s),{offset:s==='#haut'?0:-72,duration:1.5,force:true})}else $(s).scrollIntoView()},cout:function(){var r=[cout/Math.max(1,nb),pire,nb];cout=nb=pire=0;return r},scene:function(){return A.n+'>'+B.n+' '+pA.toFixed(2)}};
 
 /* ---------- 4. Textes et blocs ---------- */
 function suis(els,o8){els.forEach(function(e){var s=getComputedStyle(e);lignes.push({el:e,o9:o8,o8:o8.closest('[data-v]')||o8,t:e.textContent.trim(),f:s.fontWeight+' '+s.fontSize+' "Mona Sans",sans-serif',s:s.letterSpacing==='normal'?'0px':s.letterSpacing})})}
@@ -306,7 +305,7 @@ function anime(){
     function leve(){e._sp=SplitText.create(e,{type:'lines',mask:'lines',linesClass:'lg',autoSplit:true,onSplit:function(x){return e._tw=gsap.from(x.lines,{yPercent:118,duration:1.1,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:e,start:'top '+seuil+'%',once:true}})}})}
     e._re=function(){if(e.getBoundingClientRect().top>innerHeight*seuil/100)leve()};leve()});
   /* listes et paragraphes */
-  var mo=$$('.tete p,.ligne-a,.recents>.lien,.etapes h3,.etapes p,.etapes dl,.reponses article,.calc label,.feuille-p,.rdv h3,.rdv p,.rdv .btn');
+  var mo=$$('.tete p,.tete>.lien,.noms,.carte-b,.etapes h3,.etapes p,.etapes .lien,.reponses article,.rdv p,.rdv .btn');
   gsap.set(mo,{opacity:0,y:26});
   ScrollTrigger.batch(mo,{start:'top 92%',once:true,onEnter:function(b){
     var vus=b.filter(function(e){return e.getBoundingClientRect().bottom>0}),passes=b.filter(function(e){return vus.indexOf(e)<0});
@@ -321,7 +320,6 @@ function anime(){
 }
 function depart(){
   if(!calme&&!/sans3d/.test(location.hash)){PA=window.__papier(cvp);if(PA)racine.classList.add('papier')}
-  if(!PA&&!calme)ScrollTrigger.create({trigger:'.recents',start:'top 70%',once:true,onEnter:pose3});if(calme)pose3();
   taille();
   if(calme){I={rail:1,vit:0,ca:1};titre(false);racine.classList.remove('attend')}else anime();
   ScrollTrigger.addEventListener('refreshInit',function(){taille();aNoter=true});
