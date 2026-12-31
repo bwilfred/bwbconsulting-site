@@ -134,16 +134,7 @@ h3{font-stretch:100%;font-weight:650;line-height:1.1;letter-spacing:-.02em;color
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:30px}
 .tags span{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-size:12px;font-stretch:112.5%;text-transform:uppercase;letter-spacing:.04em;font-weight:600;color:var(--text)}
 
-/* ---------- 4. réalisation (bleu) ---------- */
-.real{background:linear-gradient(180deg,var(--accent),var(--accent-dark));color:var(--on-blue);padding:var(--sec-xl) var(--gut)}
-.real .case-tag{font-size:12px;font-stretch:112.5%;text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--on-blue);margin-top:clamp(48px,8vh,96px)}
-.real .case-title{font-size:clamp(28px,3vw,40px);margin-top:12px;max-width:20ch}
-.real dl{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--gut);margin-top:48px}
-.real dl div{padding:22px 0;border-bottom:1px solid rgba(255,255,255,.22)}
-.real dt{font-size:12px;font-stretch:112.5%;text-transform:uppercase;font-weight:700;letter-spacing:.08em;color:#fff;margin-bottom:8px}
-.real dd{color:var(--on-blue);max-width:56ch}
-
-/* ---------- 5. cartes (blanc) ---------- */
+/* ---------- 4. cartes (blanc) ---------- */
 .choice{background:var(--white);padding:var(--sec) var(--gut)}
 .choice .sec-head,.choice-grid,.choice-note{max-width:1200px;margin-left:auto;margin-right:auto}
 .choice .sec-head{margin-bottom:clamp(32px,5vh,56px)}
@@ -154,7 +145,7 @@ h3{font-stretch:100%;font-weight:650;line-height:1.1;letter-spacing:-.02em;color
 .choice-note{margin-top:32px}
 .choice-note p{max-width:60ch;margin-bottom:14px}
 
-/* ---------- 6. méthode (noir) ---------- */
+/* ---------- 5. méthode (noir) ---------- */
 .method{background:#000;color:var(--on-dark);padding:var(--sec) var(--gut)}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px;border-top:1px solid #3a3a3a}
 .steps>div{padding-top:28px}
@@ -163,7 +154,7 @@ h3{font-stretch:100%;font-weight:650;line-height:1.1;letter-spacing:-.02em;color
 .steps p{font-size:16px}
 .method .sec-head{padding:0;margin-bottom:clamp(36px,6vh,64px)}
 
-/* ---------- 7. budget ---------- */
+/* ---------- 6. budget ---------- */
 .budget-sec{background:var(--paper);padding:var(--sec) var(--gut)}
 .budget-sec .sec-head,.budget-sec .budget{max-width:1200px;margin-left:auto;margin-right:auto}
 .budget-sec .sec-head{padding:0;margin-bottom:clamp(32px,5vh,56px)}
@@ -173,7 +164,7 @@ h3{font-stretch:100%;font-weight:650;line-height:1.1;letter-spacing:-.02em;color
 .budget li{padding:16px 0;border-bottom:1px solid var(--line)}
 .budget li strong{display:block;color:var(--ink);text-transform:uppercase;font-stretch:112.5%;font-size:13px;letter-spacing:.04em;margin-bottom:4px}
 
-/* ---------- 8. questions (blanc) ---------- */
+/* ---------- 7. questions (blanc) ---------- */
 .faq{background:var(--white);padding:var(--sec) 0}
 .sec-head{padding:0 var(--gut);margin-bottom:clamp(48px,8vh,96px)}
 .faq .sec-head{margin-bottom:clamp(36px,6vh,64px)}
@@ -189,7 +180,7 @@ h3{font-stretch:100%;font-weight:650;line-height:1.1;letter-spacing:-.02em;color
 .faq-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
 .see-also{padding:28px var(--gut) 0;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 
-/* ---------- 9. contact (bleu) ---------- */
+/* ---------- 8. contact (bleu) ---------- */
 .contact{background:linear-gradient(180deg,var(--accent),var(--accent-dark));color:var(--on-blue);padding:var(--sec-xl) var(--gut)}
 .contact-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
 .contact .intro{margin-top:22px;font-size:clamp(18px,1.5vw,21px);line-height:1.45;max-width:60ch}
@@ -229,7 +220,7 @@ h3{font-stretch:100%;font-weight:650;line-height:1.1;letter-spacing:-.02em;color
 .mbar{display:none}
 
 /* ---------- largeur maximale du contenu (1200 px) sur grand écran ---------- */
-.hero-content,.real,.method,.contact,.foot .info{padding-left:max(var(--gut),calc((100% - var(--maxw))/2));padding-right:max(var(--gut),calc((100% - var(--maxw))/2))}
+.hero-content,.method,.contact,.foot .info{padding-left:max(var(--gut),calc((100% - var(--maxw))/2));padding-right:max(var(--gut),calc((100% - var(--maxw))/2))}
 .offers,.faq{padding-left:max(0px,calc((100% - var(--maxw))/2 - var(--gut)));padding-right:max(0px,calc((100% - var(--maxw))/2 - var(--gut)))}
 
 /* ---------- adaptations ---------- */
@@ -247,7 +238,6 @@ h3{font-stretch:100%;font-weight:650;line-height:1.1;letter-spacing:-.02em;color
   .proofs{flex-direction:column;align-items:flex-start;gap:12px}
   .split{grid-template-columns:1fr;gap:20px}
   .split .head{position:static}
-  .real dl{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
   .steps>div{padding:24px 0;border-bottom:1px solid #3a3a3a}
   .steps b{font-size:56px;margin-bottom:14px}
@@ -283,7 +273,7 @@ h3{font-stretch:100%;font-weight:650;line-height:1.1;letter-spacing:-.02em;color
 <header class="top is-dark" id="top">
   <a class="logo" href="/" aria-label="BWB Consulting, accueil">BWB</a>
   <nav class="nav" aria-label="Navigation principale">
-    <a class="lk" href="/#offres">Services</a><a class="lk" href="/#realisation">Réalisations</a><a class="lk" href="/#budget">Budget</a><a class="lk" href="/#faq">Questions</a>
+    <a class="lk" href="/#offres">Services</a><a class="lk" href="/#budget">Budget</a><a class="lk" href="/#faq">Questions</a>
     <a class="btn btn--sm" href="#contact" data-cal="Venu depuis : page tableaux de bord, barre du haut"><span class="btn__label" data-text="Réserver 30 min"><span>Réserver 30 min</span></span><span class="btn__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </nav>
@@ -292,7 +282,6 @@ h3{font-stretch:100%;font-weight:650;line-height:1.1;letter-spacing:-.02em;color
 <div class="menu on-dark" id="menu" aria-hidden="true" inert>
   <ul>
     <li><a class="big" href="/#offres">Services</a></li>
-    <li><a class="big" href="/#realisation">Réalisation</a></li>
     <li><a class="big" href="/#methode">Méthode</a></li>
     <li><a class="big" href="/#budget">Budget</a></li>
     <li><a class="big" href="/#faq">Questions</a></li>
@@ -314,7 +303,6 @@ h3{font-stretch:100%;font-weight:650;line-height:1.1;letter-spacing:-.02em;color
       <p class="sub">Toutes vos données au même endroit, lisibles en un coup d'œil. Nous relions vos sources (ventes, stock, comptabilité, marketing) dans un tableau de bord sur mesure. L'IA résume ce qui change et signale ce qui demande votre attention.</p>
       <div class="hero-actions">
         <a class="btn btn--lg" href="#contact" data-cal="Venu depuis : page tableaux de bord, haut de page"><span class="btn__label" data-text="Réserver 30 min"><span>Réserver 30 min</span></span><span class="btn__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
-        <a class="btn btn--secondary btn--lg" href="#realisation"><span class="btn__label" data-text="Voir un projet réel"><span>Voir un projet réel</span></span></a>
       </div>
       <p class="reassure"><span>30 min avec Benjamin</span><span>Gratuit</span><span>Sans engagement</span></p>
     </div>
@@ -368,21 +356,7 @@ h3{font-stretch:100%;font-weight:650;line-height:1.1;letter-spacing:-.02em;color
   </div>
 </section>
 
-<!-- 4. PROJET RÉEL (bleu) -->
-<section class="real on-dark on-blue" id="realisation" data-theme="sombre">
-  <div class="kicker">Réalisation</div>
-  <h2 class="h2"><em>Un projet réel :</em><strong>un seul écran.</strong></h2>
-  <p class="case-tag">Projet réel · étude notariale</p>
-  <h3 class="case-title">Suivre les dossiers, les échéances et les encaissements au même endroit</h3>
-  <dl>
-    <div><dt>Situation</dt><dd>Des chiffres dispersés entre plusieurs logiciels, un point mensuel préparé à la main, des échéances repérées trop tard.</dd></div>
-    <div><dt>Intervention</dt><dd>Un tableau de bord qui réunit les dossiers, les délais et les encaissements, avec une alerte avant chaque échéance.</dd></div>
-    <div><dt>Contrôles</dt><dd>Chaque chiffre dit d'où il vient. L'équipe retrouve les échéances à venir et remonte à la source de chaque chiffre.</dd></div>
-    <div><dt>Ailleurs</dt><dd>Le même principe vaut pour un cabinet d'avocats ou d'expertise comptable, une boutique ou un groupe.</dd></div>
-  </dl>
-</section>
-
-<!-- 5. CE QUE L'IA AJOUTE (blanc) -->
+<!-- 4. CE QUE L'IA AJOUTE (blanc) -->
 <section class="choice" id="ia" data-theme="clair">
   <div class="sec-head">
     <div class="kicker">Ce que l'IA ajoute</div>
@@ -398,7 +372,7 @@ h3{font-stretch:100%;font-weight:650;line-height:1.1;letter-spacing:-.02em;color
   </div>
 </section>
 
-<!-- 6. MÉTHODE (noir) -->
+<!-- 5. MÉTHODE (noir) -->
 <section class="method on-dark" id="methode" data-theme="sombre">
   <div class="sec-head">
     <div class="kicker">Notre méthode</div>
@@ -412,7 +386,7 @@ h3{font-stretch:100%;font-weight:650;line-height:1.1;letter-spacing:-.02em;color
   </div>
 </section>
 
-<!-- 7. BUDGET -->
+<!-- 6. BUDGET -->
 <section class="budget-sec" id="budget" data-theme="clair">
   <div class="sec-head">
     <div class="kicker">Budget</div>
@@ -429,7 +403,7 @@ h3{font-stretch:100%;font-weight:650;line-height:1.1;letter-spacing:-.02em;color
   </div>
 </section>
 
-<!-- 8. QUESTIONS (blanc) -->
+<!-- 7. QUESTIONS (blanc) -->
 <section class="faq" id="faq" data-theme="clair">
   <div class="sec-head faq-head"><div><div class="kicker">Questions fréquentes</div><h2 class="s">Question, réponse.</h2></div><img class="pose pose-faq" src="/mascotte/web/ourlet-reflechit.webp" alt="" width="400" height="400" loading="lazy"></div>
   <details open><summary><span>01</span><span>Quelles données peut-on réunir ?</span></summary><div class="ans"><p>Ventes, stock, comptabilité, marketing : les données que vos logiciels permettent d'extraire. Si une donnée manque, le tableau le signale au lieu de l'estimer.</p></div></details>
@@ -443,7 +417,7 @@ h3{font-stretch:100%;font-weight:650;line-height:1.1;letter-spacing:-.02em;color
   </div>
 </section>
 
-<!-- 9. CONTACT (bleu) -->
+<!-- 8. CONTACT (bleu) -->
 <section class="contact on-dark on-blue" id="contact" data-theme="sombre">
   <div class="kicker">Rendez-vous</div>
   <div class="contact-head"><h2 class="s">Parlons des chiffres que vous voulez suivre</h2><img class="pose pose-contact" src="/mascotte/web/ourlet-salut.webp" alt="" width="400" height="400" loading="lazy"></div>
@@ -454,7 +428,6 @@ h3{font-stretch:100%;font-weight:650;line-height:1.1;letter-spacing:-.02em;color
       <div>
         <h3>Benjamin Wilfred</h3>
         <div class="role">Fondateur et dirigeant de BWB Consulting</div>
-        <p>Il a conçu le tableau de bord d'une étude notariale qui voulait tout piloter.</p>
         <p>Il dirige aussi Roomee, l'application de communication interne pour l'hôtellerie-restauration : il construit et fait tourner lui-même les outils qu'il recommande.</p>
         <dl><dt>Contact</dt><dd><a href="mailto:b.wilfred@bwbconsulting.fr">b.wilfred@bwbconsulting.fr</a></dd></dl>
       </div>
@@ -473,7 +446,7 @@ h3{font-stretch:100%;font-weight:650;line-height:1.1;letter-spacing:-.02em;color
 <footer class="foot on-dark" data-theme="sombre">
   <div class="info">
     <div><strong>BWB Consulting</strong><br>72 rue de la Colonie, 75013 Paris<br><a href="mailto:b.wilfred@bwbconsulting.fr">b.wilfred@bwbconsulting.fr</a><small>SAS · SIREN 910 964 428</small></div>
-    <div class="links"><a class="lk" href="/">Accueil</a><a class="lk" href="/#offres">Services</a><a class="lk" href="/automatisation-n8n-make/">Automatisation n8n et Make</a><a class="lk" href="/tableaux-de-bord-ia/">Tableaux de bord IA</a><a class="lk" href="/agents-ia-applications-sur-mesure/">Agents IA et applications</a><a class="lk" href="/#cas">Secteurs</a><a class="lk" href="/#realisation">Réalisations</a><a class="lk" href="#contact">Contact</a><small><a href="/mentions-legales.html">Mentions légales</a> · <a href="/confidentialite.html">Confidentialité</a> · © 2026 BWB Consulting</small></div>
+    <div class="links"><a class="lk" href="/">Accueil</a><a class="lk" href="/#offres">Services</a><a class="lk" href="/automatisation-n8n-make/">Automatisation n8n et Make</a><a class="lk" href="/tableaux-de-bord-ia/">Tableaux de bord IA</a><a class="lk" href="/agents-ia-applications-sur-mesure/">Agents IA et applications</a><a class="lk" href="#contact">Contact</a><small><a href="/mentions-legales.html">Mentions légales</a> · <a href="/confidentialite.html">Confidentialité</a> · © 2026 BWB Consulting</small></div>
   </div>
   <div class="giant" aria-hidden="true">BWB</div>
 </footer>
